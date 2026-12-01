@@ -1,0 +1,1 @@
+Добавьте ссылки на user.md, maintenance.md, verification.md, ../День_13/technical.md, ../День_13/admin.md и документы дня 12: passport.md, operation.md, recovery.md, troubleshooting.md. Укажите итог проверки и ограничения.
