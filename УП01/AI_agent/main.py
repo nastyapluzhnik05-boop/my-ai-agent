@@ -4,6 +4,10 @@ from dotenv import load_dotenv # Загрузка настроек из файл
 from gigachat import GigaChat
 from prompts import SYSTEM_PROMPT
 from gigachat.models import ChatCompletionRequest, ChatMessage, ChatModelOptions
+import logging
+from tools import run_agent
+
+logging.basicConfig(filename="agent.log", level=logging.INFO)
 
 load_dotenv()
 key = os.getenv("GIGACHAT_CREDENTIALS")
@@ -51,25 +55,24 @@ with GigaChat(
                 file.write("=== История диалога очищена ===\n")
             continue
 
+        try:
+            tool, answer, sources = run_agent(client, user_text)
+
+            print("Инструмент:", tool)
+            print("Помощник:")
+            print(answer)
+            print("Найденные источники:", sources)
+
+            logging.info("Успех: %s", tool)
+
+        except Exception as error:
+            logging.error("Сбой: %s", type(error).__name__)
+            print("Ошибка запроса. Проверьте настройки и сеть.")
+            continue
+
         messages.append(
             ChatMessage(role="user", content=user_text)
         )
-
-        request = ChatCompletionRequest(
-            model_options=ChatModelOptions(
-                temperature=0.2,
-                max_tokens=400,
-                repetition_penalty=1.0
-            ),
-            messages=messages
-        )
-
-        print("Отправляем запрос...")
-        response = client.chat.create(request)
-        answer = response.messages[0].content[0].text
-
-        print("Помощник:")
-        print(answer)
 
         with open("chat_history.txt", "a", encoding="utf-8") as file:
             file.write(f"\nТы: {user_text}\n")
@@ -78,7 +81,7 @@ with GigaChat(
         messages.append(
             ChatMessage(role="assistant", content=answer)
         )
-
+        
         if len(messages) > 7:
             messages = [messages[0]] + messages[-6:]
 
