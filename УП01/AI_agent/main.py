@@ -23,7 +23,7 @@ with open("chat_history.txt", "a", encoding="utf-8") as file:
 with GigaChat(
     credentials=key,
     scope=scope,
-    model="GigaChat-2",
+    model="GigaChat-3-Lightning",
     ca_bundle_file="certs/russian_trusted_root_ca_pem.crt",
     timeout=60,
 ) as client:
