@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv # Загрузка настроек из файла .env
 from gigachat import GigaChat
 from prompts import SYSTEM_PROMPT
-from gigachat.models import ChatCompletionRequest, ChatMessage, ChatModelOptions
+from gigachat.models import ChatMessage
 import logging
 from tools import run_agent
 
