@@ -6,10 +6,9 @@ from prompts import SYSTEM_PROMPT
 from gigachat.models import ChatMessage
 import logging
 from tools import run_agent
-
-logging.basicConfig(filename="agent.log", level=logging.INFO)
-
-load_dotenv()
+    
+logging.basicConfig(filename="data/agent.log", level=logging.INFO)
+load_dotenv(".env")
 key = os.getenv("GIGACHAT_CREDENTIALS")
 scope = os.getenv("GIGACHAT_SCOPE")
 
@@ -17,14 +16,14 @@ messages = [
     ChatMessage(role="system", content=SYSTEM_PROMPT)
 ]
 
-with open("chat_history.txt", "a", encoding="utf-8") as file:
+with open("data/chat_history.txt", "a", encoding="utf-8") as file:
     file.write("\n\n=== Новый запуск программы ===\n")
 
 with GigaChat(
     credentials=key,
     scope=scope,
     model="GigaChat-3-Lightning",
-    ca_bundle_file="certs/russian_trusted_root_ca_pem.crt",
+    ca_bundle_file="data/certs/russian_trusted_root_ca_pem.crt",
     timeout=60,
 ) as client:
 
@@ -51,7 +50,7 @@ with GigaChat(
                 ChatMessage(role="system", content=SYSTEM_PROMPT)
             ]
             print("История диалога очищена.")
-            with open("chat_history.txt", "a", encoding="utf-8") as file:
+            with open("data/chat_history.txt", "a", encoding="utf-8") as file:
                 file.write("=== История диалога очищена ===\n")
             continue
 
@@ -74,7 +73,7 @@ with GigaChat(
             ChatMessage(role="user", content=user_text)
         )
 
-        with open("chat_history.txt", "a", encoding="utf-8") as file:
+        with open("data/chat_history.txt", "a", encoding="utf-8") as file:
             file.write(f"\nТы: {user_text}\n")
             file.write(f"Помощник: {answer}\n")
 

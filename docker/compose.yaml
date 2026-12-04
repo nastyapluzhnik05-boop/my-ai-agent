@@ -1,10 +1,12 @@
 services:
   agent:
-    build: .
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
     image: my-ai-agent:1.0
     env_file:
-      - .env
+      - ../.env
     volumes:
-      - ./knowledge_base.db:/app/knowledge_base.db
+      - ../data:/app/data
     stdin_open: true
     tty: true
