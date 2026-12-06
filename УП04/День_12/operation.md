@@ -1,8 +1,8 @@
 # Инструкция по эксплуатации
 ## 1. Получение проекта
 Рабочая папка: домашний каталог Ubuntu
-git clone https://github.com/nastyapluzhnik05-boop/Repository_-01_-04.git
-cd Repository_-01_-04/УП01/AI_agent
+git clone https://github.com/nastyapluzhnik05-boop/my-ai-agent.git
+cd my-ai-agent/УП01/AI_agent
 Результат: открыта папка проекта
 
 ## 2. Проверка Docker
