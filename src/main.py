@@ -40,10 +40,9 @@ with GigaChat(
             break
 
         if command == "история":
-            print("История диалога:")
-            for message in messages[1:]:
-                print(f"{message.role}: {message.content}")
-            print("Количество сообщений:", len(messages) - 1)
+            print("Количество сообщений:", len(messages))
+            for message in messages:
+                print(message.role)
             continue
 
         if command == "очистить":
