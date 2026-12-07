@@ -2,14 +2,18 @@ from gigachat.models import ChatCompletionRequest, ChatMessage
 from store import search
 from prompts import SYSTEM_PROMPT
  
-def ask(client, system, question):
-    request = ChatCompletionRequest(messages=[
-        ChatMessage(role="system", content=system),
-        ChatMessage(role="user", content=question)])
+def ask(client, system, question, history=None):
+    messages = [
+        ChatMessage(role="system", content=system)
+    ]
+    if history:
+        messages.extend(history)
+    messages.append(ChatMessage(role="user", content=question))
+    request = ChatCompletionRequest(messages=messages)
     response = client.chat.create(request)
     return response.messages[0].content[0].text
  
-def rag_answer(client, question):
+def rag_answer(client, question, history=None):
     hits = search(question)
     if not hits:
         return "В базе знаний нет данных.", []
@@ -19,5 +23,5 @@ def rag_answer(client, question):
              "Если ответа нет, сообщи об этом. "
              "Укажи источники из контекста.")
     answer = ask(client, SYSTEM_PROMPT + rules,
-                 f"Вопрос: {question}\nКонтекст:\n{context}")
+                 f"Вопрос: {question}\nКонтекст:\n{context}", history)
     return answer, [s for _,s,_ in hits]

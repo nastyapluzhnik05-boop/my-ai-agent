@@ -40,9 +40,10 @@ with GigaChat(
             break
 
         if command == "история":
-            print("Количество сообщений:", len(messages))
-            for message in messages:
-                print(message.role)
+            print("История диалога:")
+            for message in messages[1:]:
+                print(f"{message.role}: {message.content}")
+            print("Количество сообщений:", len(messages) - 1)
             continue
 
         if command == "очистить":
@@ -55,7 +56,7 @@ with GigaChat(
             continue
 
         try:
-            tool, answer, sources = run_agent(client, user_text)
+            tool, answer, sources = run_agent(client, user_text, messages[1:])
 
             print("Инструмент:", tool)
             print("Помощник:")
